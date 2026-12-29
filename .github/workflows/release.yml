@@ -59,6 +59,9 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.release == 'true'
     uses: ./.github/workflows/docker-publish.yml
+    permissions:
+      contents: read
+      packages: write
     with:
       version: ${{ needs.prepare.outputs.version }}
     secrets: inherit
