@@ -5,6 +5,13 @@ changes the version in `package.json`, `.github/workflows/release.yml` publishes
 the Docker image and creates the tag and the GitHub release with that section as
 its description. A version bump without its section here fails the release.
 
+## [1.3.1] – 2026-12-29
+
+- The Docker image moves from Docker Hub to the GitHub Container Registry:
+  `ghcr.io/hub2rock/planka-v2-mcp` (`X.Y.Z`, `X.Y`, `X`, `latest`, `sha-…`), private, pushed
+  with the workflow's own token (no Docker Hub secret any more). The image name
+  follows the repository owner. No code change.
+
 ## [1.3.0] – 2026-11-01
 
 - HTTP mode: without a key, the **tool catalogue** can be read. A body made only of

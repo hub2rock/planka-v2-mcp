@@ -167,7 +167,7 @@ Project setup completed successfully.
 
 > [!NOTE]
 > The npm package is frozen at **1.1.0** (stdio only) and is no longer published:
-> new releases ship as the Docker image `hub2rock/planka-v2-mcp` (see
+> new releases ship as the Docker image `ghcr.io/hub2rock/planka-v2-mcp` (private; see
 > [HTTP Mode](#http-mode-multi-user-behind-an-authentication-gateway)). The `npx`
 > setup below keeps working for a single local user; to run a newer version locally,
 > use a local build.
@@ -412,7 +412,7 @@ request. Planka then attributes each change to that person.
 
 ```bash
 MCP_TRANSPORT=http PLANKA_BASE_URL=https://planka.example.com node dist/index.js
-# or: docker run -e PLANKA_BASE_URL=... hub2rock/planka-v2-mcp:1.2
+# or: docker run -e PLANKA_BASE_URL=... ghcr.io/hub2rock/planka-v2-mcp:1.3
 ```
 
 | Variable             | Default            | Description                                          |
@@ -434,7 +434,7 @@ MCP_TRANSPORT=http PLANKA_BASE_URL=https://planka.example.com node dist/index.js
 - **Never publish this port to the internet**: anyone who can reach it can use any
   Planka key they hold. Expose only the gateway.
 
-Docker images (`hub2rock/planka-v2-mcp`): releasing `X.Y.Z` (a merge to `main` that bumps the version, see [CHANGELOG.md](CHANGELOG.md)) publishes `X.Y.Z`,
+Docker images (`ghcr.io/hub2rock/planka-v2-mcp`, private): releasing `X.Y.Z` (a merge to `main` that bumps the version, see [CHANGELOG.md](CHANGELOG.md)) publishes `X.Y.Z`,
 `X.Y`, `X` and `latest`; every push to `main` publishes `latest` and `sha-<commit>`.
 Use `X.Y` in production: `docker compose pull` then brings bug fixes, never a new
 minor version.
